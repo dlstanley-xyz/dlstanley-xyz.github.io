@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>gtag / dataLayer Test Page</title>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=GTM-PKQRKQNF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() {
+      window.dataLayer.push(arguments);
+    }
+
+    // Pre-event commands (before the first event in dataLayer)
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'analytics_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'wait_for_update': 500,
+      'custom_consent_key': 'redacted_val'
+    });
+
+    gtag('set', {
+      'url_passthrough': true,
+      'ads_data_redaction': true,
+      'developer_id.dExample1': true,
+      'developer_id.dExample2': true,
+      'custom_site_setting': 'redacted_setting'
+    });
+
+    gtag('set', 'cookie_flags', 'SameSite=None;Secure');
+    gtag('set', 'site_specific_flag', 'redacted_flag');
+
+    window.dataLayer.push({
+      'page_category': 'demo',
+      'sample_email': 'test-user@example.com'
+    });
+
+    // First event command
+    gtag('js', new Date());
+
+    // Config commands covering GTM, gtag prefixes, unrecognized prefix, and extra arg
+    gtag('config', 'GTM-PKQRKQNF', {
+      'send_page_view': false,
+      'event_callback': function() {},
+      'groups': 'default',
+      'update': true,
+      'custom_gtm_param': 'redacted_gtm'
+    });
+
+    gtag('config', 'G-TEST000001', {
+      'send_page_view': false,
+      'cookie_domain': 'auto',
+      'linker': {'domains': ['example.com']},
+      'custom_dim_a': 'redacted_a',
+      'custom_dim_b': 'redacted_b'
+    });
+
+    gtag('config', 'AW-000000000', {
+      'allow_enhanced_conversions': true
+    });
+
+    gtag('config', 'GT-TEST00001', {
+      'debug_mode': false
+    });
+
+    gtag('config', 'DC-0000000', {
+      'send_page_view': false
+    });
+
+    gtag('config', 'UA-000000-1', {
+      'send_page_view': false
+    });
+
+    gtag('config', 'G-TEST000002', {
+      'send_page_view': false,
+      'extra_arg_param': 'redacted_extra'
+    }, 'extra_fourth_arg');
+
+    // Post-event consent update, event, get, plain-object event, and array push
+    gtag('consent', 'update', {
+      'ad_storage': 'granted',
+      'analytics_storage': 'granted',
+      'custom_update_key': 'redacted_update'
+    });
+
+    gtag('event', 'sample_purchase_event', {
+      'currency': 'USD',
+      'value': 42,
+      'custom_event_param': 'redacted_event'
+    });
+
+    gtag('get', 'G-TEST000001', 'client_id', function() {});
+
+    window.dataLayer.push({
+      'event': 'sample_object_event',
+      'custom_obj_param': 'redacted_obj'
+    });
+
+    window.dataLayer.push(['config', 'G-ARRAY0001']);
+  </script>
+</head>
+<body>
+  <h1>gtag / dataLayer Test Page</h1>
+  <p>Static test fixture exercising gtag commands and dataLayer entries.</p>
+</body>
+</html>
